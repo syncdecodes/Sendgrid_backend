@@ -17,7 +17,7 @@ const mailRoutes = require('./routes/mail.routes.js')
 
 
 app.use('/api/mail', mailRoutes)
-app.get('/api/mail', (req, res) => {
+app.get('/', (req, res) => {
     res.status(200).json({
         success: true,
         message: 'mail app.js is listening'
@@ -45,6 +45,4 @@ const connectDB = async () => {
 }
 
 connectDB()
-
-
-
+console.log(process.env.MONGO_URL)
